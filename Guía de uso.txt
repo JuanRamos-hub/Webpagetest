@@ -1,0 +1,30 @@
+FERRETERÍA · USO EN RED LOCAL
+
+Inicio
+1. Ejecuta Iniciar.cmd únicamente en la PC principal. Deja abierta la consola durante la jornada.
+2. En esa PC se abrirá http://127.0.0.1:8787. Si el navegador no aparece, abre esa dirección.
+3. En las demás PC de la misma red privada, abre la dirección que muestra la consola correspondiente a la red de la ferretería. Introduce la clave temporal. Cambia en cada inicio del servidor.
+4. Si Windows solicita permiso, permite el acceso de Python solo en redes privadas. Si falla, revisa la IP actual y el acceso entrante al puerto TCP 8787 desde la subred local. No se necesita abrir puertos en el router.
+5. Para detener el servidor, termina las operaciones pendientes y pulsa Ctrl+C en la consola.
+
+Todas las PC usan la misma base de datos en el servidor. Mantén la carpeta en un disco local de la PC principal. No ejecutes copias en los otros equipos. El acceso remoto usa HTTP y una clave compartida con permisos de edición y eliminación. Úsalo en una red privada de confianza.
+
+Trabajo diario
+• Productos contiene el catálogo. En Inventario registra entradas y salidas con su costo. Las existencias se calculan con los movimientos.
+• Cuentas por cobrar requiere un cliente. En Cuentas por pagar escribe el proveedor. En cada cuenta usa Cobrar o Pagar. El movimiento aparece automáticamente en Ingresos y egresos. Allí puedes editar o eliminar el pago. No vuelvas a registrarlo en caja.
+• Caja e inventario son independientes, como en el Excel. Un ingreso manual no descuenta mercancía.
+• Los filtros del resumen usan las fechas de movimiento o de emisión. Los saldos incluyen los pagos posteriores y las existencias son actuales. Limpiar quita los filtros.
+• Excel completo descarga las seis tablas. Excel y CSV en cada sección respetan sus filtros. Imprimir permite elegir Guardar como PDF en el navegador.
+• Las pantallas consultan los datos cada cinco segundos. Si un registro cambió mientras lo editabas, vuelve a abrirlo. Si pierdes la conexión al guardar, revisa la lista antes de repetir la operación.
+
+SQL Server y copias
+En la PC principal, la aplicación utiliza la base Ferreteria en .\SQLEXPRESS con autenticación de Windows. Basta con ejecutar Iniciar.cmd. Los demás equipos solo necesitan navegador y acceso al puerto 8787. No necesitan acceso directo a SQL Server.
+La migración inicial conservó registros e historial. El archivo datos\ferreteria.db queda como copia histórica. Los cambios posteriores se guardan solo en SQL Server.
+
+Al iniciar o pulsar Crear respaldo, SQL Server crea un archivo Ferreteria-*.bak con suma de comprobación y ejecuta RESTORE VERIFYONLY. La consola indica la ubicación. Copia periódicamente los respaldos a otro disco.
+Para restaurar en otro equipo, detén la aplicación y realiza el último respaldo. Instala SQL Server Express 2022 o posterior con instancia SQLEXPRESS, Microsoft ODBC Driver 17 o 18 y Python 3.13. Usa Restaurar base de datos en SQL Server Management Studio, selecciona el archivo .bak y usa Ferreteria como destino en la instancia nueva. La cuenta de Windows del servidor necesita acceso a la base, permisos de respaldo y de verificación. Si la instancia tiene otro nombre, configura FERRETERIA_SQLSERVER antes de iniciar.
+Copia la carpeta de la aplicación y recrea el entorno en esa carpeta con los comandos
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+Ejecuta Iniciar.cmd y comprueba los saldos. La IP puede cambiar.
+migrar.py es solo para el traspaso inicial de una base antigua a una base vacía. No lo ejecutes para restaurar un respaldo.
