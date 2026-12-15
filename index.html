@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ferretería · Gestión local</title>
+    <link rel="stylesheet" href="/estilo.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">Respuesto Elizabeth</div>
+      <nav id="nav"></nav>
+      <footer>
+        <button id="backup" hidden>Crear respaldo</button>
+        <div id="status">Conectando…</div>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <small id="today"></small>
+          <h1 id="title">Resumen</h1>
+        </div>
+        <div id="actions"></div>
+      </header>
+      <div id="filters">
+        <input
+          id="search"
+          placeholder="Buscar…"
+          type="search"
+          aria-label="Buscar"
+        />
+        <label>Desde <input type="date" id="start" /></label
+        ><label>Hasta <input type="date" id="end" /></label
+        ><button id="clear">Limpiar</button>
+      </div>
+      <div id="content"></div>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <header>
+          <h2 id="heading"></h2>
+          <button type="button" id="close" aria-label="Cerrar">×</button>
+        </header>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <div class="buttons">
+          <button type="button" id="remove">Eliminar</button
+          ><button class="primary" id="save">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="login">
+      <form id="auth">
+        <h2>Acceso a Ferretería</h2>
+        <p>Usa la clave temporal de la PC principal.</p>
+        <input
+          type="password"
+          id="key"
+          required
+          placeholder="Clave de red"
+        /><button class="primary">Entrar</button>
+        <p id="warning"></p>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
