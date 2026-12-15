@@ -1,0 +1,6 @@
+/config https://api.ejemplo.com/config 200!
+/entrar https://api.ejemplo.com/entrar 200!
+/salir https://api.ejemplo.com/salir 200!
+/estado https://api.ejemplo.com/estado 200!
+/guardar https://api.ejemplo.com/guardar 200!
+/exportar https://api.ejemplo.com/exportar 200!
